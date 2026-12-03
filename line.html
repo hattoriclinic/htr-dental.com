@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ご予約のご案内</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    font-family: "Noto Sans JP", sans-serif;
+    color: #444;
+}
+
+.reservation {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading span {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #81988d;
+}
+
+.heading h1 {
+    color: #36574b;
+    font-size: 29px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.heading::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 2px;
+    background: #9ab2a5;
+    margin: 18px auto;
+}
+
+.intro {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.card {
+    padding: 28px;
+    background: #f4f8f6;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+}
+
+.card h2 {
+    color: #36574b;
+    text-align: center;
+    font-size: 23px;
+    margin-top: 0;
+}
+
+.reception {
+    text-align: center;
+    color: #43856a;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.field {
+    margin-bottom: 24px;
+}
+
+.field-title {
+    display: block;
+    color: #36574b;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.required {
+    font-size: 11px;
+    color: #ffffff;
+    background: #b66f68;
+    border-radius: 4px;
+    padding: 3px 7px;
+    margin-left: 8px;
+}
+
+.optional {
+    font-size: 12px;
+    color: #888;
+    margin-left: 8px;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid #cddbd2;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #444;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #9ab2a5;
+    outline-offset: 1px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 12px;
+}
+
+.radio-group label {
+    flex: 1;
+    background: white;
+    border: 1px solid #cddbd2;
+    border-radius: 7px;
+    padding: 14px;
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    accent-color: #43856a;
+}
+
+.date-box {
+    padding: 16px;
+    margin-bottom: 15px;
+    border: 1px solid #dce5df;
+    background: #ffffff;
+    border-radius: 9px;
+}
+
+.date-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.preview {
+    background: white;
+    border: 1px solid #dce5df;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+.preview-title {
+    font-size: 13px;
+    color: #72887c;
+    margin-bottom: 12px;
+}
+
+#message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.button {
+    display: block;
+    width: 100%;
+    padding: 16px 10px;
+    margin-top: 15px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.copy-button {
+    background: #ffffff;
+    color: #36574b;
+    border: 1px solid #91aa9d;
+}
+
+.line-button {
+    color: #ffffff;
+    background: #06c755;
+    border: none;
+}
+
+.button:hover {
+    opacity: 0.85;
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+#status {
+    text-align: center;
+    font-size: 13px;
+    color: #36574b;
+    line-height: 1.8;
+}
+
+.notice {
+    color: #666;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 20px;
+}
+
+.phone-card {
+    margin-top: 25px;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+
+.phone-card h2 {
+    font-size: 20px;
+    color: #36574b;
+}
+
+.phone-number {
+    color: #36574b;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.phone-card p {
+    font-size: 14px;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #667c71;
+}
+
+@media (max-width: 600px) {
+
+    .reservation {
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .date-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .phone-number {
+        font-size: 24px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="reservation">
+
+    <header class="heading">
+        <span>RESERVATION</span>
+        <h1>ご予約のご案内</h1>
+    </header>
+
+    <p class="intro">
+        当院では、お電話およびLINEにて<br>
+        ご予約を承っております。
+    </p>
+
+    <section class="card">
+
+        <h2>LINEでのご予約</h2>
+
+        <p class="reception">
+            24時間ご予約希望受付
+        </p>
+
+        <form id="reservationForm">
+
+            <div class="field">
+
+                <label class="field-title" for="name">
+                    お名前
+                    <span class="required">必須</span>
+                </label>
+
+                <input type="text"
+                       id="name"
+                       placeholder="山田 花子"
+                       autocomplete="name"
+                       maxlength="100"
+                       required>
+
+            </div>
+
+            <div class="field">
+
+                <span class="field-title">
+                    診療区分
+                    <span class="required">必須</span>
+                </span>
+
+                <div class="radio-group">
+
+                    <label>
+                        <input type="radio"
+                               name="visit"
+                               value="初診"
+                               checked>
+                        初診
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="visit"
+                               value="再診">
+                        再診
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div id="dateFields"></div>
+
+            <div class="preview">
+
+                <div class="preview-title">
+                    送信内容の確認
+                </div>
+
+                <div id="message"></div>
+
+            </div>
+
+            <button type="button"
+                    class="button copy-button"
+                    id="copyButton">
+                予約内容をコピーする
+            </button>
+
+            <button type="button"
+                    class="button line-button"
+                    id="lineButton">
+                予約内容をコピーしてLINEを開く
+            </button>
+
+            <p id="status"
+               role="status"
+               aria-live="polite"></p>
+
+        </form>
+
+        <div class="notice">
+
+            ※選択した日時は予約希望日時です。
+            空き状況を保証するものではございません。
+
+            <br><br>
+
+            ※当院からの予約確定のご連絡をもって、
+            ご予約成立となります。
+
+            <br><br>
+
+            ※診療時間外のご連絡は、
+            翌診療日以降に順次対応いたします。
+
+            <br><br>
+
+            ※お急ぎの場合は、
+            お電話にてお問い合わせください。
+
+        </div>
+
+    </section>
+
+    <section class="phone-card">
+
+        <h2>お電話でのご予約</h2>
+
+        <a href="tel:075XXXXXXXX"
+           class="phone-number">
+            075-XXX-XXXX
+        </a>
+
+        <p>お急ぎの方はお電話ください。</p>
+
+    </section>
+
+    <a href="index.html" class="back">
+        ホームページへ戻る
+    </a>
+
+</main>
+
+<script>
+
+// =====================================
+// 医院の設定
+// =====================================
+
+// LINE WORKSの招待URL
+const LINE_URL = "";
+
+// 希望時間の選択肢
+const timeOptions = [
+    "時間指定なし",
+    "午前",
+    "午後",
+    "09:00",
+    "09:30",
+    "10:00",
+    "10:30",
+    "11:00",
+    "11:30",
+    "12:00",
+    "14:00",
+    "14:30",
+    "15:00",
+    "15:30",
+    "16:00",
+    "16:30",
+    "17:00",
+    "17:30",
+    "18:00"
+];
+
+// =====================================
+// 今日の日付を取得（日本時間）
+// =====================================
+
+function getToday() {
+
+    return new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "Asia/Tokyo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+
+}
+
+// =====================================
+// 希望日時の入力欄
+// =====================================
+
+const dateFields =
+    document.getElementById("dateFields");
+
+for (let i = 1; i <= 3; i++) {
+
+    dateFields.insertAdjacentHTML("beforeend", `
+
+        <div class="date-box">
+
+            <div class="field-title">
+
+                第${i}希望日時
+
+                ${i === 1
+                    ? '<span class="required">必須</span>'
+                    : '<span class="optional">任意</span>'}
+
+            </div>
+
+            <div class="date-grid">
+
+                <input type="date"
+                       id="date${i}"
+                       aria-label="第${i}希望日"
+                       min="${getToday()}"
+                       ${i === 1 ? "required" : ""}>
+
+                <select id="time${i}"
+                        aria-label="第${i}希望時間">
+
+                    ${timeOptions.map(time => `
+                        <option value="${time}">
+                            ${time}
+                        </option>
+                    `).join("")}
+
+                </select>
+
+            </div>
+
+        </div>
+
+    `);
+
+}
+
+// =====================================
+// 日付を日本語に変換
+// =====================================
+
+function formatDate(value) {
+
+    const [year, month, day] =
+        value.split("-").map(Number);
+
+    const date =
+        new Date(year, month - 1, day);
+
+    const weekdays =
+        ["日", "月", "火", "水", "木", "金", "土"];
+
+    return `${year}年${month}月${day}日（${weekdays[date.getDay()]}）`;
+
+}
+
+// =====================================
+// 予約文章を自動生成
+// =====================================
+
+function createMessage() {
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const visit =
+        document.querySelector(
+            'input[name="visit"]:checked'
+        ).value;
+
+    let message =
+        "予約を希望します。\n\n" +
+        "お名前：" + (name || "未入力") + "\n" +
+        "診療区分：" + visit + "\n\n";
+
+    for (let i = 1; i <= 3; i++) {
+
+        const date =
+            document.getElementById("date" + i).value;
+
+        const time =
+            document.getElementById("time" + i).value;
+
+        message += "第" + i + "希望：";
+
+        if (date) {
+
+            message += formatDate(date) + " " + time;
+
+        } else {
+
+            message += "指定なし";
+
+        }
+
+        message += "\n";
+
+    }
+
+    message += "\nよろしくお願いいたします。";
+
+    document.getElementById("message").textContent =
+        message;
+
+    return message;
+
+}
+
+// =====================================
+// 入力内容の確認
+// =====================================
+
+const form =
+    document.getElementById("reservationForm");
+
+const status =
+    document.getElementById("status");
+
+function validateForm() {
+
+    const name =
+        document.getElementById("name");
+
+    name.setCustomValidity(
+        name.value.trim()
+            ? ""
+            : "お名前を入力してください。"
+    );
+
+    for (let i = 1; i <= 3; i++) {
+
+        const date =
+            document.getElementById("date" + i);
+
+        date.min = getToday();
+
+    }
+
+    return form.reportValidity();
+
+}
+
+form.addEventListener("input", function() {
+
+    document.getElementById("name")
+        .setCustomValidity("");
+
+    createMessage();
+
+    status.textContent = "";
+
+});
+
+form.addEventListener("change", createMessage);
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+});
+
+// =====================================
+// コピー機能
+// =====================================
+
+async function copyMessage() {
+
+    if (!validateForm()) return false;
+
+    try {
+
+        await navigator.clipboard.writeText(
+            createMessage()
+        );
+
+        status.textContent =
+            "コピーしました。LINEに貼り付けて送信してください。";
+
+        return true;
+
+    } catch (error) {
+
+        status.textContent =
+            "コピーできませんでした。送信内容を手動でコピーしてください。";
+
+        return false;
+
+    }
+
+}
+
+// =====================================
+// LINEを開く
+// =====================================
+
+async function openLine() {
+
+    if (!validateForm()) return;
+
+    if (!LINE_URL) {
+
+        status.textContent =
+            "LINE予約は現在準備中です。";
+
+        return;
+
+    }
+
+    const copied = await copyMessage();
+
+    if (!copied) return;
+
+    window.location.href = LINE_URL;
+
+}
+
+// =====================================
+// ボタンの設定
+// =====================================
+
+document.getElementById("copyButton")
+    .addEventListener("click", copyMessage);
+
+document.getElementById("lineButton")
+    .addEventListener("click", openLine);
+
+// 初期表示
+createMessage();
+
+</script>
+
+</body>
+</html>
