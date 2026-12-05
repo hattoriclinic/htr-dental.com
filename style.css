@@ -1513,13 +1513,13 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
-/* 予防の説明文を上の段と同じ幅にする */
+/* 予防の説明文を上の4項目と同じ幅に統一 */
 
-@media (min-width: 801px) {
+@media (min-width: 781px) {
 
-    #policy .promise-item:last-child p {
+    #policy .promise-card:last-child .promise-text {
         width: 100%;
-        max-width: calc((100% - 48px) / 2);
+        max-width: calc((100% - 70px) / 2);
     }
 
 }
