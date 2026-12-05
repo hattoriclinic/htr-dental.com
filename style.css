@@ -2159,3 +2159,83 @@ html {
     }
 
 }
+/* 予約・お問い合わせのサイズ調整 */
+
+#reserve.reserve-panel {
+    max-width: none;
+    width: 100%;
+    padding: 65px 25px;
+}
+
+#reserve .section-title {
+    font-size: 36px;
+}
+
+#reserve .section-title small {
+    font-size: 14px;
+}
+
+#reserve .reservation-message {
+    font-size: 19px;
+    line-height: 2;
+}
+
+#reserve .reservation-number {
+    font-size: 44px;
+}
+
+#reserve .reservation-number svg {
+    width: 32px;
+    height: 32px;
+}
+
+#reserve #phone-book {
+    width: 280px;
+    font-size: 18px;
+    padding: 16px 20px;
+}
+
+#reserve .reservation-note {
+    font-size: 16px;
+}
+
+
+/* スマートフォン */
+
+@media (max-width: 800px) {
+
+    #reserve.reserve-panel {
+        padding: 45px 15px;
+    }
+
+    #reserve .section-title {
+        font-size: 26px;
+    }
+
+    #reserve .section-title small {
+        font-size: 12px;
+    }
+
+    #reserve .reservation-message {
+        font-size: 16px;
+    }
+
+    #reserve .reservation-number {
+        font-size: clamp(24px, 8vw, 34px);
+    }
+
+    #reserve .reservation-number svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    #reserve #phone-book {
+        width: 240px;
+        font-size: 16px;
+    }
+
+    #reserve .reservation-note {
+        font-size: 14px;
+    }
+
+}
