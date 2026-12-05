@@ -1062,3 +1062,17 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
+
+/* スライド写真の白い加工を削除 */
+
+.slider-stage::after {
+    display: none !important;
+}
+
+.slider-fade {
+    display: none !important;
+}
+
+.clinic-slide {
+    filter: none !important;
+}
