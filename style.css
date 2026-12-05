@@ -1428,3 +1428,34 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
+/* 当院が大切にしていること：スマホ版の調整 */
+
+@media (max-width: 800px) {
+
+    #policy h3 {
+        font-size: clamp(16px, 4.4vw, 20px);
+        letter-spacing: 0;
+        line-height: 1.6;
+        text-wrap: balance;
+        word-break: normal;
+    }
+
+    #policy p {
+        width: 100%;
+        max-width: none;
+        font-size: 15px;
+        line-height: 1.85;
+        letter-spacing: 0;
+        text-align: left;
+        text-wrap: wrap;
+        word-break: normal;
+        line-break: strict;
+        white-space: normal;
+    }
+
+    #policy p br,
+    #policy h3 br {
+        display: none;
+    }
+
+}
