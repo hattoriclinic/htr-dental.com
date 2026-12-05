@@ -2239,3 +2239,39 @@ html {
     }
 
 }
+
+/* ご予約・お問い合わせの横幅修正 */
+
+section.wrap.reservation-section {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1180px !important;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0 auto !important;
+    padding: 40px 35px 60px !important;
+}
+
+.reservation-section #reserve.reserve-panel {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+    margin: 0 auto !important;
+    padding: 50px 25px;
+}
+
+
+/* スマートフォン */
+
+@media (max-width: 800px) {
+
+    section.wrap.reservation-section {
+        padding: 25px 20px 40px !important;
+    }
+
+    .reservation-section #reserve.reserve-panel {
+        padding: 35px 15px;
+    }
+
+}
