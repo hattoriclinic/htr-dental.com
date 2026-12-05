@@ -1459,3 +1459,57 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
+/* 診療時間：曜日の間隔を均等にする */
+
+#hours table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+#hours table th:first-child,
+#hours table td:first-child {
+    width: 28%;
+}
+
+#hours table th:not(:first-child),
+#hours table td:not(:first-child) {
+    width: calc(72% / 7);
+    text-align: center;
+}
+
+/* パソコン版の文字サイズ調整 */
+
+@media (min-width: 1001px) {
+
+    /* 曜日 */
+    #hours table th {
+        font-size: 19px;
+    }
+
+    /* 診療時間の数字 */
+    #hours table tbody tr > :first-child {
+        font-size: 21px;
+    }
+
+    /* 受付時間 */
+    #hours table small {
+        font-size: 16px;
+    }
+
+    /* 丸印・休診の記号 */
+    #hours table td:not(:first-child) {
+        font-size: 20px;
+    }
+
+    /* 米印 */
+    #hours table sup {
+        font-size: 14px;
+    }
+
+    /* 表の下の注意書き */
+    #hours .note {
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+}
