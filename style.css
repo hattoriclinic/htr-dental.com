@@ -1973,3 +1973,25 @@ html {
     }
 
 }
+/* 三本線メニューにも予約・お問い合わせを表示 */
+
+@media (max-width: 1200px) {
+
+    #links.open .nav-reserve {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #8B7353;
+        background: transparent;
+        border: none;
+        padding: 0;
+        font-size: 16px;
+    }
+
+    #links.open .nav-reserve svg {
+        width: 18px;
+        height: 18px;
+    }
+
+}
