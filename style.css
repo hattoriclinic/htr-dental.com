@@ -1153,3 +1153,15 @@ section[id], #reserve {scroll-margin-top: 105px;}
     line-height: 1.9;
     color: #635D55;
 }
+
+/* 当院が大切にしていること：スマホ表示 */
+
+@media (max-width: 800px) {
+
+    #policy .section-title {
+        font-size: clamp(18px, 5.8vw, 24px);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+    }
+
+}
