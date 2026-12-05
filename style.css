@@ -2275,3 +2275,77 @@ section.wrap.reservation-section {
     }
 
 }
+/* ご予約・お問い合わせの文字サイズ調整 */
+
+/* 見出し */
+#reserve .section-title {
+    font-size: 26px;
+}
+
+/* 英語の見出し */
+#reserve .section-title small {
+    font-size: 11px;
+}
+
+/* ご案内の文章 */
+#reserve .reservation-message {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* 電話番号 */
+#reserve .reservation-number {
+    font-size: 30px;
+}
+
+/* 電話アイコン */
+#reserve .reservation-number svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* 電話をかけるボタンの文字 */
+#reserve #phone-book {
+    font-size: 15px;
+}
+
+/* 受付時間の注意書き */
+#reserve .reservation-note {
+    font-size: 13px;
+}
+
+
+/* スマートフォン */
+
+@media (max-width: 800px) {
+
+    #reserve .section-title {
+        font-size: 22px;
+    }
+
+    #reserve .section-title small {
+        font-size: 10px;
+    }
+
+    #reserve .reservation-message {
+        font-size: 14px;
+    }
+
+    #reserve .reservation-number {
+        font-size: 26px;
+    }
+
+    #reserve .reservation-number svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    #reserve #phone-book {
+        font-size: 14px;
+    }
+
+    #reserve .reservation-note {
+        font-size: 12px;
+    }
+
+}
