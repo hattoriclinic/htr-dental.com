@@ -1147,3 +1147,9 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
+/* 診療時間の注意書き */
+.hours-panel .note {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #635D55;
+}
