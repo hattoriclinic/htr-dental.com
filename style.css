@@ -1395,3 +1395,36 @@ section[id], #reserve {scroll-margin-top: 105px;}
     padding: 0;
 }
 
+/* 当院が大切にしていること：文章の改行調整 */
+
+#policy p {
+    line-height: 1.9;
+    letter-spacing: 0.03em;
+    text-wrap: pretty;
+    line-break: strict;
+    word-break: normal;
+}
+
+/* パソコン */
+@media (min-width: 1001px) {
+
+    #policy p {
+        font-size: 17px;
+    }
+
+}
+
+/* スマホ・パソコン半画面 */
+@media (max-width: 1000px) {
+
+    #policy p {
+        font-size: 15px;
+        line-height: 1.9;
+        letter-spacing: 0.02em;
+    }
+
+    #policy p br {
+        display: none;
+    }
+
+}
