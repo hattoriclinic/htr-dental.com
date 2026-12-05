@@ -1123,3 +1123,27 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
+
+
+/* スライド写真の高さを統一 */
+
+@media (max-width: 1000px) {
+
+    .clinic-slider .slider-stage {
+        position: relative;
+        width: 100%;
+        height: clamp(200px, 56.25vw, 500px) !important;
+        aspect-ratio: auto;
+        overflow: hidden;
+    }
+
+    .clinic-slider .clinic-slide {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center;
+    }
+
+}
