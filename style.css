@@ -1674,3 +1674,302 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
+/* =================================
+   メニュー・固定ナビゲーション
+================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+#about,
+#policy,
+#care,
+#hours,
+#access,
+#reserve {
+    scroll-margin-top: 110px;
+}
+
+
+/* =================================
+   パソコン全画面
+================================= */
+
+@media (min-width: 1201px) {
+
+    /* 三本線を非表示 */
+
+    #menu {
+        display: none !important;
+    }
+
+
+    /* 上部の横並びメニュー */
+
+    #links,
+    #links.open {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        white-space: nowrap;
+    }
+
+    #links a {
+        font-size: 15px;
+        letter-spacing: 0.03em;
+        text-decoration: none;
+    }
+
+
+    /* ご予約・お問い合わせ */
+
+    #links .nav-reserve {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        color: #8B7353;
+        font-size: 15px;
+        font-weight: inherit;
+        letter-spacing: 0.03em;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    #links .nav-reserve svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+    }
+
+    #links .nav-reserve::before {
+        content: none;
+    }
+
+    #links .nav-reserve:hover {
+        background: transparent;
+        color: #756044;
+    }
+
+
+    /* 下部固定メニューを非表示 */
+
+    .mobilebar {
+        display: none !important;
+    }
+
+    body {
+        padding-bottom: 0;
+    }
+
+}
+
+
+/* =================================
+   パソコン半画面・スマートフォン
+================================= */
+
+@media (max-width: 1200px) {
+
+    .nav {
+        position: relative;
+    }
+
+
+    /* 三本線メニュー */
+
+    #menu {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+        border: none;
+        background: transparent;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    #menu span {
+        display: block;
+        width: 26px;
+        height: 2px;
+        background: #8B7353;
+        border-radius: 2px;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+
+    /* 三本線を開いたときのアニメーション */
+
+    #menu[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    #menu[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    #menu[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+
+    /* メニューを閉じている状態 */
+
+    #links {
+        display: none;
+    }
+
+
+    /* メニューを開いた状態 */
+
+    #links.open {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 30px 20px;
+        background: #FBFAF7;
+        box-shadow: 0 8px 20px #00000010;
+        z-index: 200;
+    }
+
+    #links a {
+        font-size: 16px;
+    }
+
+    #links .nav-reserve {
+        display: none;
+    }
+
+
+    /* =================================
+       下部の固定メニュー
+    ================================= */
+
+    .mobilebar {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        box-sizing: border-box;
+        gap: 0;
+        padding: 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: #F2EFEB;
+        border-top: 1px solid #D8CFC2;
+        box-shadow: 0 -3px 15px #00000008;
+        z-index: 1000;
+    }
+
+
+    /* 3つのメニューの共通設定 */
+
+    .mobilebar a {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        min-height: 70px;
+        padding: 10px 4px;
+        box-sizing: border-box;
+        border: none;
+        border-radius: 0;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    .mobilebar svg {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+
+    /* 診療時間 */
+
+    .mobilebar .mobile-hours {
+        background: #F2EFEB;
+        color: #8B7353;
+    }
+
+
+    /* アクセス */
+
+    .mobilebar .mobile-access {
+        background: #F2EFEB;
+        color: #8B7353;
+        border-left: 1px solid #D8CFC2;
+    }
+
+
+    /* ご予約 */
+
+    .mobilebar .mobile-reserve {
+        background: #8B7353;
+        color: #FFFFFF;
+    }
+
+
+    /* マウスを合わせたとき */
+
+    .mobilebar .mobile-hours:hover,
+    .mobilebar .mobile-access:hover {
+        background: #E8E1D7;
+    }
+
+    .mobilebar .mobile-reserve:hover {
+        background: #756044;
+    }
+
+
+    /* ページの最下部が隠れないようにする */
+
+    body {
+        padding-bottom: calc(
+            80px + env(safe-area-inset-bottom, 0px)
+        );
+    }
+
+}
+
+
+/* アニメーションを減らす設定への対応 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    #menu span {
+        transition: none;
+    }
+
+}
