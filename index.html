@@ -1,1422 +1,502 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <title>服部歯科医院</title>
-
-  <link rel="icon" href="character.png" type="image/png">
-</head>
-
-<body>
-  
-  <style>
-    body {
-  
-      font-family:
-  
-        "Yu Gothic",
-  
-        "YuGothic",
- 
-        "Hiragino Kaku Gothic ProN",
- 
-        sans-serif;
-     
-      background-color: #eaf4fb;
-   
-    }
-
-    header {
-      background: linear-gradient(to right, #eef7fc, #eafaf1);
-      color: #2a7db8;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-    
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start; /* ←これに変更 */
-      gap: 10px; /* 文字と画像の間の余白 */
-    }
-    .title {
-      text-align: left;
-    }
-    .char {
-      width: 60px !important;   /* サイズ調整 */
-      height: auto;
-      flex-shrink: 0;
-    }
-    .fixed-text{
- 
-      position:absolute;
-  
-      top:50%;
-  
-      left:85%;
-  
-      transform:translateY(-50%);
-  
-      z-index:10;
-
-
-  
-      color:#333;
-
-    }
-    .sub-title{
- 
-      display:block;
- 
-      font-size:16px;
- 
-      letter-spacing:4px;
-
-      margin-bottom:10px;
- 
-      color:#66cdaa;
-    }
-
-    .parking{
-
-      margin-top:15px;
-
-    }
-
-    .fixed-text h2{
-
-      font-family:"Cormorant Garamond", serif;
- 
-      font-size:90px;
-  
-      line-height:0.9;
- 
-      font-weight:500;
- 
-      margin:0;
-
-    }
-
-
-    .fixed-text p{
- 
-      margin-top:20px;
-  
-      font-size:18px;
- 
-      letter-spacing:2px;
-    }
-
-    
-
-    
-    .about-hero{
- 
-      max-width:830px;
-
-      margin:0 auto;
- 
-      padding:0;
- 
-      background:#fff;
-
-      position:relative; 
-
-    }
-
-
-    .about-hero img{
-
-      width:100%;
- 
-      display:block;
-
-    }
-
-
-    .hero-copy{
- 
-      position:absolute;
- 
-      top:50%;
- 
-      left:8%;
- 
-      transform:translateY(-50%);
-
-    }
-
-
-    .hero-copy span{
- 
-      
-      color:#4169e1;
- 
-      letter-spacing:3px;
- 
-      font-size:14px;
-
-    }
-
-
-    .hero-copy h2{
- 
-      margin-top:15px;
-  
-      font-size:28px;
- 
-      line-height:1.6;
- 
-      font-weight:400;
- 
-      color:#444;
-
-    }
-
-
-
-    .about-content{
-
-      max-width:767px;
- 
-      margin:0 auto;
- 
-      padding:40px 30px;
-
-    }
-
-
-    .about-content p{
- 
-      font-size:16px;
-  
-      line-height:2.8;
-  
-      color:#666;
- 
-      letter-spacing:0.08em;
-
-    }
-    .note {
-      font-size: 15px;
-      color: #333333;
-    }
-
-    .reception {
-      font-size: 11px; 
-    }
-    
-    section {
-      max-width: 800px;
-      padding: 20px;
-      margin: 20px auto;
-      background: #ffffff;
-      border-radius: 10px;
-    }
-
-  h2 {
-    color: #2a7db8;
-  }
-    
-  header h1 {
-    margin: 0;
-    font-size: 24px;
-  }
-
-  header p {
-    margin-top: 3px;
-    font-size: 14px;
-    color: #666;
-  }
-
-  .container {
-      
-    max-width: 800px;
-    
-    margin: 0 auto;
-    
-    text-align: center;
-  }
-  .container img {
-    width: 100%;
-  
-    height: auto;
-  
-    display: block;
-  }
-  .tel {
-    font-size: 20px;
-    color: white;
-    font-weight: bold;
-    margin: 20px 0 10px;
-  }
-
-  .tel a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-  }
-
-  .call-btn {
-    display: inline-block;
-    background-color:white;
-    color: #000000;
-    padding: 12px 20px;
-    border-radius: 30px;
-    text-decoration: none;
-    border: 2px solid #b0c4de;
-    max-width: 100%;   /* ←これ追加 */
-    box-sizing: border-box; /* ←これ重要 */
-  }
-
-  
-  .tel-note {
- 
-    font-size: 13px;
- 
-    color: #666;
- 
-    text-align: center;
- 
-    line-height: 1.7;
- 
-    margin-top: 15px;
-
-  }
-
-  .call-btn:hover {
-    background-color:#afeeee;  /* ←ホバーで濃く */
-    color: white;
-  }
-
-  .header-inner{
- 
-    display:flex;
- 
-    justify-content:space-between;
- 
-    align-items:center;
-
-  }
-
-    .feature-box{
-  
-      position:absolute;
- 
-      left:60px;
- 
-      top:50%;
- 
-      transform:translateY(-50%);
-
-    }
-
-
-  .more-btn{
- 
-    display:inline-block;
-
- 
-    color:#6d93e8;
- 
-    text-decoration:none;
-  
-  
-    letter-spacing:3px;
-
-    font-size:14px;
- 
-    font-weight:500;
-
-  
-    transition:.3s;
-
-  
-    position:absolute;
- 
-    right:50px;
- 
-    bottom:40px;
-
-  }
-    .feature-image{
- 
-      position:relative;
-
-      margin-top:30px;
-    }
-    
-
-    .more-btn::after{
-  
-      content:" →";
-
-    }
-
-
-    .more-btn:hover{
- 
-      opacity:.7;
- 
-      transform:translateX(5px);
-
-    }
-    .feature-section{
-       
-      background:transparent;
-  
-      box-shadow:none;
-  
-      border-radius:0;
-  
-      padding:0;
-
-    }
-
-
-    .logo-area{
-
-      display:flex;
-
-      align-items:center;
-
-    }
-    a {
-  
-      color: #333;
-
-    }
-
-    
-    .header-call{
-  
-      background:#87cefa;
- 
-      color:#fff;
- 
-      text-decoration:none;
-
- 
-      padding:10px 20px;
-  
-      font-size:17px;
-  
-      font-weight:500;
-
-  
-      transition:0.3s;
-
-    }
-
-
-    .header-call:hover{
- 
-      opacity:0.9;
-
-    }
-
-    .section-image {
-
-      width: 100%;
-  
-      max-width: 1200px;
-  
-      height: auto;
-  
-      display: block;
-  
-      margin: 0 auto;
-
-    }
-
-    
-    
-
-    .line {
-  
-      display: inline-block;
-
-      background: rgba(0,0,0,0.2);
- 
-      padding: 6px 10px;
-      border-radius: 6px;
-  
-      margin-top: 5px;
-
-    }
-
-/* 階段ズレ */
-    .line1 {
-  
-      margin-right: 17px;   /* 1番右 */
-
-    }
-
-    .line2 {
-  
-      margin-right: 0px;
-
-    }
-
-
-    .line3 {
- 
-      margin-right: 10px;
-
-    }
-
-    .new {
-  
-      background: #ff3b30;   /* 赤 */
-      color: white;
-  
-      font-size: 10px;
-  
-      padding: 2px 6px;
-  
-      border-radius: 10px;
-  
-      margin-left: 6px;
- 
-      font-weight: bold;
-
-    }
-
-    .cards {
-  
-      display: flex;
-  
-      gap: 15px;
-  
-      justify-content: space-between;
-  
-      flex-wrap: wrap;
-
-    }
-
-/* 1枚 */
-
-    .card {
- 
-      width: 48%;
- 
-      background: none;
- 
-      border-radius: 10px;
-
-      overflow: hidden;
-
-
-      text-align: center;
-
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-
-    }
-    .pc-br{
-  
-      display:none;
-
-    }
-    
-
-    .card img {
-      width: 100%;
-  
-      height: auto;
-  
-      display: block;
-
-    }
-
-    .fade-right {
-  
-      opacity: 0;
-  
-      transform: translateX(60px);
-  
-      transition: all 1s ease;
-
-    }
-
-
-    .fade-right.show {
- 
-      opacity: 1;
-  
-      transform: translateX(0);
-
-    }
-    .kodawari img {
-  
-      width: 100%;
- 
-      max-width: 1000px;
-  
-      display: block;
-  
-      margin: 0 auto;
-  
-      border-radius: 20px;
-
-    }
-
-    .notice-link{
- 
-      background:none;
- 
-      border:none;
-
-      padding:0;
-
-    }
-
-        
-    .access{
- 
-      max-width:800px;
- 
-      margin:20px auto;
- 
-      padding:15px;
-
-    }
-
-
-    .access h2{
- 
-      text-align:center;
- 
-      margin-bottom:25px;
-
-      letter-spacing:3px;
-
-    }
-
-
-    .access iframe{
- 
-      width:100%;
-
-      height:320px;
-  
-      border:none;
- 
-      border-radius:15px;
-
-    }
-
-
-    .access-info{
-
-      width:45%;
- 
-      margin:0;
-    }
-
-
-    .access-item{
-  
-      display:flex;
- 
-      gap:10px;
- 
-      align-items:flex-start;
-      padding:18px 0;
-
-
-      border-bottom:1px solid #e8edf2;
-      
-
-    }
-
-
-    .access-item span{
-
-      
-      width:70px;
- 
-
-      flex-shrink:0;
-      color:#6d93e8;
-      font-weight:600;
-
-
-      text-align:left;
-
-    }
-    .access-wrap{
-  
-      display:flex;
- 
-      gap:40px;
-
-
-      align-items:flex-start;
-
-    }
-
-
-    .access-wrap iframe{
- 
-      width:60%;
- 
-      height:320px;
-
-    }
-
-
-    .access-info{
- 
-      width:40%;
-
-    }
-
-
-    .access-item p{
- 
-      margin:0;
- 
-      color:#555;
- 
-      line-height:1.8;
-
-    }
-
-    .feature-img{
- 
-      width: 105%;
- 
-      max-width: none;
- 
-      margin-left: -2.5%;
-
-    }
-
-    .fade-left {
-      opacity: 0;
-
-  
-      transform: translateX(-60px);
-
-  
-      transition: all 1s ease;
-
-
-    }
-
-
-    .fade-left.show {
-
-  
-      opacity: 1;
-
- 
-      transform: translateX(0);
-
-
-    }
-
-    .fade-up {
-
-  
-      opacity: 0;
-
-  
-      transform: translateY(60px);
-
-  
-      transition: all 1s ease;
-
-
-    }
-
-
-    .fade-up.show {
-
-  
-      opacity: 1;
-
-  
-      transform: translateY(0);
-
-
-    }
-    
-    td, th {
-      height: 60px;
-      vertical-align: middle;
-    }
-    th {
-      background-color: #e3f2fb;
-      color: #2a7db8;
-    }
-
-    td:first-child {
-      background-color: #e3f2fb;  /* ←時間の列 */
-      color: #2a7db8;
-      font-weight: bold;
-    }
-    
-    html {
-  
-      scroll-behavior: smooth;
-  
-    }
-    a {
-
-      display: inline-block;
-
-      background: #ffffff;
-  
-      color: #333333;
-      padding: 8px 15px;
-  
-      border-radius: 8px;
-      border: 2px solid #cccccc;
-      text-decoration: none;
-  
-    }
-
-
-    a:visited {
-  
-      color: #000000;
-
-    }
-
-
-    a:hover {
-  
-      background: #87cefa;
-
-    }
-
-    .heart-btn {
-
-      background: #87CEFA;
-  
-      color: white !important;
-
-    }
-  </style>
-  <style>
-    @media screen and (min-width: 500px) {
-        .fixed-text{
-   
-          left:55%;
-          top:70%;
- 
-        }
-
-      .pc-br{
-  
-        display:inline;
-  
-      }
-
-      
-  
-      .fixed-text h2{
-   
-        font-size:48px;
-        
-      }
-
-  
-      .fixed-text p{
-    
-        font-size:14px;
- 
-      }
-
-      .line2 {
-    
-        margin-left: 160px;  /* ←広げる */
-  
-      }
-
-  
-      .line3 {
-    
-        margin-left: 100px;  /* ←広げる */
-  
-      }
-
-      
-
-
-    }
-   
-      
-  </style>
-    
-  <style>
-  @media (max-width: 600px) {
-      .fixed-text{
-   
-        left:8%;
-   
-        width:85%;
- 
-      }
-
- 
-    .fixed-text h2{
-   
-      font-size:34px;
-   
-      line-height:1.1;
- 
-    }
-    .access-wrap{
-
-      display:block;
-
-    }
-
-
-    .access-wrap iframe{
- 
-      width:100%;
- 
-      margin-bottom:20px;
-
-    }
-
-
-    .access-info{
- 
-      width:100%;
-
-    }
-     
-    .hero-copy h2{
-   
-   
-        
-      font-size:20px;
-   
-       
-      line-height:1.7;
-  
-       
-      font-weight:300;
- 
-       
-      letter-spacing:0.08em;
- 
-       
-      color:#555;
-
-      
-      
-    }
-
-    
-  
-    .hero-copy span{
-  
-      font-size:11px;
- 
-      letter-spacing:2px;
- 
-    }
-
-  
-    .fixed-text p{
-   
-      font-size:12px;
-  
-    }
-
- 
-    .sub-title{
-   
-      font-size:10px;
-  
-    }
-
- 
-    .fixed-text br{
-   
-      display:none;
- 
-    }
-
-      .header-call{
-   
-        font-size:12px;
-   
-        padding:8px 12px;
- 
-      }
-
-
-   
-    .char {
-  
-      width: 40px;
-    }
-    .header-inner {
-      flex-direction: row;
-    }
-  
-    h1 {
-      font-size: 20px;
-    }
-    h2 {
-      font-size: 18px;
-    }
-  
-    .title h1 {
-    
-      font-size: 22px;
- 
-    }
-
-    .more-btn{
-  
-       position:absolute;
-
- 
-      right:40px;
- 
-      bottom:9px;
-
-
-      display:inline-block;
-
-      width:auto;
-
-
-      font-size:8px;
-
-      padding:4px 8px;
-
-
-      letter-spacing:1px;
-
-    }
-
-
-  
-    .title p {
-  
-  
-      font-size: 10px;
-  
-    }
-    
-    section {
-      margin: 10px;
-      padding: 15px;
-    }
-    
-    .call-btn {
-      width: 100%;
-      text-align: center;
-      padding: 15px;
-      font-size: 18px;
-    }
-
-    .card {
-      width: 100%;
-  
-    }
-    
-    table {
-      font-size: 12px;
-    }
-    
-    th, td {
-      width: calc(100% / 8);
-    }
-    th:first-child,
-    td:first-child {
-      width: 120px;
-    }
-  }
-  
-  </style>
-
-</head>
-<body>
-
-
-  <head>
-      <meta charset="UTF-8">
-  
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-  
-    <title>服部歯科医院｜京都北区/北大路の歯医者</title>
- 
-    <link rel="icon" href="character.png" type="image/png">
-
-  </head>
-
-
-  <meta name="description" content="北大路堀川から徒歩2分の歯科医院。地域の皆さまに安心して通っていただける歯科医院を目指しています。お子さまからご高齢の方まで、一人ひとりのお口の状態やお悩みに寄り添い、丁寧な説明と分かりやすい診療を心がけています。">
-
-
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   服部歯科医院｜京都/北大路の歯医者
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
   <header>
-  
-    <div class="container">
-   
-      <div class="header-inner">
-
-     
-        <div class="logo-area">
-       
-          <img src="character.png" class="char">
-
-       
-          <div class="title">
-        
-            <h1>服部歯科医院</h1>
-         
-            <p>HATTORI DENTAL CLINIC</p>
-       
-          </div>
-     
-        </div>
-
-      
-        <a href="tel:075-441-7576" class="header-call">
-     
-          ☎ 075-441-7576
-     
-        </a>
-
-  
-      </div>
- 
-    </div>
-
-  </header>
-
-
-
- <div class="container">
-   
-      
-   <img src="100.JPG">
- </div>
-
-
-    
-
-  
-
-
-  <!-- 👇JSはここ！！ -->
-
- 
-  <script>
-
-   
-    const slides = document.querySelectorAll(".slide");
-
-    
-    let index = 0;
-
-
-    
-    setInterval(() => {
-  
-      
-      slides[index].classList.remove("active");
-  
-     
-      index = (index + 1) % slides.length;
-  
-      
-      slides[index].classList.add("active");
-
-  
-    }, 3000);
-
- 
-  </script>
-
-  
-
-
- 
-  <section>
-  
-    
-    <h2>お知らせ</h2>
-  
-   
-    <a href="notice.html"class="notice-link">
-    
-
-      9月12日（土）休診のお知らせ
-    
-      <span class="new">NEW</span>
-  
+   <div class="nav">
+    <a class="brand" href="#top">
+     <svg class="mark" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 48 48">
+      <path d="M24 8C10-1 4 12 9 24s6 19 11 15l4-10 4 10c5 4 7-5 11-15S38-1 24 8Z">
+      </path>
+      <path d="M18 9q6 5 12 0">
+      </path>
+     </svg>
+     <span>
+      服部歯科医院
+      <small>
+       HATTORI DENTAL CLINIC
+      </small>
+     </span>
     </a>
-  
-    <p> </p>
-
- 
-  </section>
-
-
-
-  
- 
-   
-  <div class="container">
- 
-      
-    <img src="22.png" class="section-image">
- 
-    
-  </div>
-
-
-
-  <section class="about-hero">
-
- 
-    <img src="33.png" class="section-image">
-
-
-  </section>
-
-
-
-
-
-  <div class="container">
-
-    <h2 class="fade-up">診療内容</h2>
-
-  
-    <div class="cards">
-
-  
-      <div class="card fade-up">
-      
-        <img src="1.JPG">
-  
-      </div>
-
-   
-      <div class="card fade-up">
-   
-    
-        <img src="2.JPG">
-   
-      </div>
-
-   
-      <div class="card fade-up">
-     
-        
-        <img src="3.JPG">
-   
-      </div>
-
-    
-      <div class="card fade-up">
-      
-   
-   
-        <img src="4.JPG">
-   
-      </div>
-
-  
+    <button aria-expanded="false" aria-label="メニュー" class="menu" id="menu" type="button">
+     <span>
+     </span>
+     <span>
+     </span>
+     <span>
+     </span>
+    </button>
+    <nav class="links" id="links">
+     <a href="#about">
+      当院について
+     </a>
+     <a href="#policy">
+      診療方針
+     </a>
+     <a href="#care">
+      診療案内
+     </a>
+     <a href="#hours">
+      診療時間・アクセス
+     </a>
+     <a class="btn" href="#reserve">
+      ご予約
+     </a>
+    </nav>
+   </div>
+  </header>
+  <main id="top">
+   <section aria-label="院内写真と当院のメッセージ" class="hero clinic-slider">
+    <div class="slider-stage">
+     <img alt="診療室" aria-hidden="false" class="clinic-slide active" src="images/photo-02.jpg"/>
+     <img alt="待合室" aria-hidden="true" class="clinic-slide" src="images/photo-03.jpg"/>
+     <img alt="レントゲン設備" aria-hidden="true" class="clinic-slide" src="images/photo-04.jpg"/>
     </div>
-
-
-    
-
-
-    
-
-
-    <section class="feature-section">
-    
-      <div class="feature-image">
-
-  
-     
-        <img src="101.png" class="feature-img">
-
-  
-     
-        <a href="kodawari.html" class="more-btn">
-   
-       
-          MORE
- 
-     
-        </a>
-
-      
-
-  
+    <div class="slider-fade">
+    </div>
+    <div class="slider-content">
+     <div class="hero-copy">
+      <div class="eyebrow">
+       CARE FOR YOUR SMILE
       </div>
-
-    </section>  
-   
-
-
-
-  </section>
-
-
-    <script>
-
-  
-      const targets = document.querySelectorAll(
-  
-  
-        '.fade-left, .fade-right, .fade-up'
-  
- 
-      );
-
-    
- 
-      window.addEventListener('scroll', () => {
-      
-   
-        targets.forEach(target => {
-        
-     
-          const rect = target.getBoundingClientRect();
-
-       
-      
-          if(rect.top < window.innerHeight - 200){
-          
-       
-            target.classList.add('show');
-        
-     
-          
-          
-          }
-      
-   
-        });
-    
-  
-      });
-
-    </script>
-
-    <section class="access">
-
-
-      <h2>ACCESS</h2>
-
-      <div class="access-wrap">
-
-        
-
- 
-      
-        <iframe
-        
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3266.6479566210814!2d135.74955570000003!3d35.04053599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600107fc8bade6cd%3A0x8c78d15112427b82!2z5pyN6YOo5q2v56eR5Yy76Zmi!5e0!3m2!1sja!2sjp!4v1777447084681!5m2!1sja!2sjp"
-       
-          loading="lazy">
-
-     
-        </iframe>
-
-
-     
-        <div class="access-info">
-
-  
-        
-          <div class="access-item parking">
-    
-         
-            <span>住所</span>
-     
-         
-            <p>〒603-8214<br>
-          
-              京都府京都市<span class="pc-br"><br></span>
-              北区紫野雲林院町４９
-         
-            </p>
-   
-        
-          </div>
-
-  
-        
-          <div class="access-item parking">
-   
-        
-            <span>最寄駅</span>
-    
-        
-            <p>京都市営バス停<br>
-          
-              北大路堀川、大徳寺前から<span class="pc-br"><br></span>
-              
-              徒歩約2分
-
-            </p>
-   
-        
-          </div>
-
-   
-       
-          <div class="access-item parking">
-    
-         
-            <span>駐車場</span>
-
-         
-            <p>あり</p>
-  
-    
-       
-          </div>
-
- 
-      
-        </div>
-
-    
-      </div>
-
-
-    
-    </section>
-
-
-
-    <section>
-  
-      <h2>ご予約・お問い合わせ</h2>
-  
-      <p class="TEL">
- 
-        <a href="TEL:075-441-7576" class="call-btn">075-441-7576</a>  
-        <p class="tel-note">
-
-        歯やお口に関するお悩みがございましたら、お気軽にご相談ください。<br>
-
+      <h1>
+       不安に寄り添い、
+       <br/>
+       笑顔につながる
+       <br/>
+       歯科医療を。
+      </h1>
+      <p>
+       一人ひとりの暮らしに寄り添う歯科医療。
+       <br/>
+       お口の健康について、お気軽にご相談ください。
       </p>
-
-    </section>
-</body>
+     </div>
+    </div>
+   </section>
+   <section class="wrap" id="news">
+    <h2 class="section-title">
+     <small>
+      NEWS
+     </small>
+     お知らせ
+    </h2>
+    <div class="news-list">
+     <details class="news-item">
+      <summary>
+       <span class="news-date">
+        2026.12.04
+       </span>
+       <span class="news-title">
+        年末年始の休診のお知らせ
+       </span>
+      </summary>
+      <div class="news-content">
+       <p>
+        年末年始につきまして、下記の期間を休診とさせていただきます。
+       </p>
+       <p class="news-period">
+        休診期間：12月29日（火）〜1月6日（水）
+       </p>
+       <p>
+        1月7日（木）より通常どおり診療いたします。
+       </p>
+       <p>
+        患者さまにはご不便をおかけいたしますが、何卒ご了承くださいますようお願いいたします。
+       </p>
+      </div>
+     </details>
+    </div>
+   </section>
+   <section class="wrap" id="about">
+    <div class="about-layout">
+     <div>
+      <h2 class="section-title">
+       <small>
+        ABOUT US
+       </small>
+       当院の紹介
+      </h2>
+      <p class="about-lead">
+       地域とともに、
+       <br/>
+       これからも。
+      </p>
+     </div>
+     <div class="about-text">
+      <p>
+       当院は、開院以来、地域に根ざした歯科医院として皆さまのお口の健康を支えてまいりました。
+      </p>
+      <p>
+       先代院長の頃から大切にしてきた「患者さまに寄り添う診療」を受け継ぎ、安心して通っていただける医院を目指しています。
+      </p>
+      <p>
+       一般歯科、予防歯科、小児歯科を中心に、お子さまからご高齢の方まで、一人ひとりのお口の状態に合わせた丁寧な診療を行っています。
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="wrap promises" id="policy">
+    <h2 class="section-title">
+     <small>
+      OUR POLICY
+     </small>
+     当院が大切にしていること
+    </h2>
+    <div class="promises-list">
+     <article class="promise-card" data-tone="mint">
+      <div class="promise-copy">
+       <h3 class="promise-title">
+        できるだけ
+        <br/>
+        抜かない治療
+       </h3>
+       <div class="promise-text">
+        <p>
+         大切な歯をできるだけ残すために、最小限の処置で負担の少ない治療を心がけています。
+        </p>
+       </div>
+      </div>
+     </article>
+     <article class="promise-card" data-tone="blue">
+      <div class="promise-copy">
+       <h3 class="promise-title">
+        痛みに配慮した
+        <br/>
+        やさしい診療
+       </h3>
+       <div class="promise-text">
+        <p>
+         痛みや不安に配慮し、リラックスして治療を受けていただけるよう、やさしい診療を心がけています。
+        </p>
+       </div>
+      </div>
+     </article>
+     <article class="promise-card" data-tone="cream">
+      <div class="promise-copy">
+       <h3 class="promise-title">
+        わかりやすい説明で
+        <br/>
+        納得できる治療
+       </h3>
+       <div class="promise-text">
+        <p>
+         お口の状態や治療方法について、丁寧でわかりやすい説明を行い、納得して治療を受けていただけるようにします。
+        </p>
+       </div>
+      </div>
+     </article>
+     <article class="promise-card" data-tone="peach">
+      <div class="promise-copy">
+       <h3 class="promise-title">
+        お子さまにも
+        <br/>
+        安心の診療
+       </h3>
+       <div class="promise-text">
+        <p>
+         お子さまが安心して通えるよう、やさしい環境づくりと丁寧な対応を心がけています。
+        </p>
+        <p>
+         一人ひとりに寄り添い、無理のないペースで治療を行います。
+        </p>
+       </div>
+      </div>
+     </article>
+     <article class="promise-card" data-tone="aqua">
+      <div class="promise-copy">
+       <h3 class="promise-title">
+        予防を大切にした
+        <br/>
+        お口の健康づくり
+       </h3>
+       <div class="promise-text">
+        <p>
+         治療だけでなく、むし歯や歯周病を防ぐための予防ケアにも力を入れています。
+        </p>
+        <p>
+         お口の健康を長く維持できるようサポートします。
+        </p>
+       </div>
+      </div>
+     </article>
+    </div>
+   </section>
+   <section class="soft" id="care">
+    <div class="wrap">
+     <h2 class="section-title">
+      <small>
+       TREATMENT
+      </small>
+      診療案内
+     </h2>
+     <div class="care-grid">
+      <article class="care-card">
+       <img alt="虫歯治療のイメージ" src="images/photo-05.webp"/>
+       <div>
+        <span class="eyebrow">
+         01
+        </span>
+        <h3>
+         虫歯治療
+        </h3>
+        <p>
+         できるだけ痛みを抑えた丁寧な虫歯治療を行います。
+        </p>
+       </div>
+      </article>
+      <article class="care-card">
+       <img alt="予防歯科のイメージ" src="images/photo-06.webp"/>
+       <div>
+        <span class="eyebrow">
+         02
+        </span>
+        <h3>
+         予防歯科
+        </h3>
+        <p>
+         お口の健康を守るための予防・クリーニングを行います。
+        </p>
+       </div>
+      </article>
+      <article class="care-card">
+       <img alt="歯周病治療のイメージ" src="images/photo-07.webp"/>
+       <div>
+        <span class="eyebrow">
+         03
+        </span>
+        <h3>
+         歯周病治療
+        </h3>
+        <p>
+         歯ぐきの健康を守り、歯を支える歯周組織の治療を行います。
+        </p>
+       </div>
+      </article>
+      <article class="care-card">
+       <img alt="小児歯科のイメージ" src="images/photo-08.webp"/>
+       <div>
+        <span class="eyebrow">
+         04
+        </span>
+        <h3>
+         小児歯科
+        </h3>
+        <p>
+         お子さまが安心して通えるよう、やさしく丁寧な診療を心がけています。
+        </p>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="wrap hours-reserve-layout" id="hours">
+    <div class="hours-panel">
+     <h2 class="section-title">
+      <small>
+       HOURS
+      </small>
+      診療時間
+     </h2>
+     <table class="hours-table">
+      <thead>
+       <tr>
+        <th scope="col">
+         診療時間
+        </th>
+        <th>
+         月
+        </th>
+        <th>
+         火
+        </th>
+        <th>
+         水
+        </th>
+        <th>
+         木
+        </th>
+        <th>
+         金
+        </th>
+        <th>
+         土
+        </th>
+        <th>
+         日
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <th scope="row">
+         9:00〜12:30
+         <br/>
+         <small>
+          受付12時まで
+         </small>
+        </th>
+        <td>
+         ●
+        </td>
+        <td>
+         ●
+        </td>
+        <td>
+         ●
+        </td>
+        <td>
+         ●
+        </td>
+        <td>
+         ●
+        </td>
+        <td>
+         ●
+        </td>
+        <td>
+         －
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         16:00〜19:30
+         <br/>
+         <small>
+          受付19時まで
+         </small>
+        </th>
+        <td>
+         ●
+        </td>
+        <td>
+         ●
+         <sup>
+          ※
+         </sup>
+        </td>
+        <td>
+         －
+        </td>
+        <td>
+         ●
+        </td>
+        <td>
+         ●
+         <sup>
+          ※
+         </sup>
+        </td>
+        <td>
+         －
+        </td>
+        <td>
+         －
+        </td>
+       </tr>
+      </tbody>
+     </table>
+     <p class="note">
+      ※火曜日・金曜日の午後は16:30から診療を開始いたします。
+     </p>
+    </div>
+    <div class="reserve-panel" id="reserve">
+     <h2 class="section-title">
+      <small>
+       RESERVATION
+      </small>
+      ご予約のご案内
+     </h2>
+     <p>
+      お電話にて、ご予約いただけます。
+     </p>
+     <div class="booking-options">
+      <article class="booking-option">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3 19 19 0 0 1-6-6A19 19 0 0 1 2.5 4.5 2 2 0 0 1 4.5 2.3h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.5 2.1L8.4 10.4a16 16 0 0 0 5.2 5.2l1.3-1.3a2 2 0 0 1 2.1-.5l3 .7a2 2 0 0 1 2 2.4z">
+        </path>
+       </svg>
+       <h3>
+        お電話でのご予約
+       </h3>
+       <p>
+        受付時間内にお電話くださいますようお願いいたします。
+       </p>
+       <a class="btn" href="tel:0754417576" id="phone-book">
+        075-441-7576
+       </a>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="access-section" id="access">
+    <div class="wrap">
+     <h2 class="section-title">
+      <small>
+       ACCESS
+      </small>
+      アクセス
+     </h2>
+     <div class="access-wrap">
+      <iframe allowfullscreen="" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3266.6479566210814!2d135.74955570000003!3d35.04053599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600107fc8bade6cd%3A0x8c78d15112427b82!2z5pyN6YOo5q2v56eR5Yy76Zmi!5e0!3m2!1sja!2sjp!4v1777447084681!5m2!1sja!2sjp" title="医院の所在地">
+      </iframe>
+      <div class="access-info">
+       <div class="access-item">
+        <span>
+         住所
+        </span>
+        <p>
+         〒603-8214
+         <br/>
+         京都市北区紫野雲林院町49
+        </p>
+       </div>
+       <div class="access-item">
+        <span>
+         最寄駅
+        </span>
+        <p>
+         京都市営バス停
+         <br/>
+         北大路堀川、大徳寺前から徒歩約2分
+        </p>
+       </div>
+       <div class="access-item">
+        <span>
+         駐車場
+        </span>
+        <p>
+         あり
+        </p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <div class="inner">
+    <a href="#top">
+     ページ上部へ ↑
+    </a>
+   </div>
+  </footer>
+  <div class="mobilebar">
+   <a class="btn secondary" href="#hours">
+    診療時間
+   </a>
+   <a class="btn" href="#reserve">
+    ご予約
+   </a>
+  </div>
+  <script src="script.js">
+  </script>
+ </body>
 </html>
