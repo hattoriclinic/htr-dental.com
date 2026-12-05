@@ -1303,3 +1303,85 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
+
+/* パソコン表示の小さい文字を拡大 */
+
+@media (min-width: 801px) {
+
+    body {
+        font-size: 17px;
+    }
+
+    /* 全体の説明文 */
+    main p {
+        font-size: 17px;
+        line-height: 1.9;
+    }
+
+    /* トップの説明文 */
+    .hero p {
+        font-size: 17px;
+    }
+
+    /* 上部のメニュー */
+    .links {
+        font-size: 15px;
+    }
+
+    /* お知らせ */
+    .news-title,
+    .news-content {
+        font-size: 17px;
+    }
+
+    .news-date {
+        font-size: 15px;
+    }
+
+    /* 当院が大切にしていること */
+    #policy .promise-text {
+        font-size: 17px;
+    }
+
+    /* 診療内容 */
+    .care-card p {
+        font-size: 17px;
+    }
+
+    /* 診療時間 */
+    .hours-table {
+        font-size: 16px;
+    }
+
+    .hours-table small {
+        font-size: 13px;
+    }
+
+    /* 注意書き */
+    .note,
+    .hours-panel .note {
+        font-size: 15px;
+    }
+
+    /* ご予約の説明文 */
+    #reserve .reservation-message,
+    #reserve .booking-option p {
+        font-size: 17px;
+    }
+
+    /* アクセス */
+    .access-section .access-item span {
+        font-size: 16px;
+    }
+
+    .access-section .access-item p {
+        font-size: 17px;
+    }
+
+    /* フッター */
+    footer p,
+    footer small {
+        font-size: 15px;
+    }
+
+}
