@@ -946,3 +946,119 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
+
+/* ご予約・お問い合わせ */
+
+#reserve.reserve-panel {
+    background: #F2EFEB;
+    border: none;
+    border-radius: 6px;
+    padding: 42px 25px;
+    text-align: center;
+    box-shadow: none;
+}
+
+#reserve .section-title {
+    margin: 0 0 18px;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+#reserve .section-title small {
+    margin-bottom: 12px;
+    letter-spacing: 0.25em;
+}
+
+.reservation-divider {
+    width: 40px;
+    height: 1px;
+    background: #B9A88A;
+    margin: 0 auto 24px;
+}
+
+.reservation-message {
+    color: #635D55;
+    font-size: 15px;
+    line-height: 2.1;
+    margin: 0 0 24px;
+}
+
+.reservation-phone {
+    margin: 0 auto 20px;
+}
+
+.reservation-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #8B7353;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+}
+
+.reservation-number svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.reservation-phone p {
+    font-size: 13px;
+    color: #635D55;
+    margin: 5px 0 0;
+}
+
+#reserve #phone-book {
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 240px;
+    padding: 12px 20px;
+    background: #8B7353;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.reservation-note {
+    color: #81766B;
+    font-size: 12px;
+    margin: 15px 0 0;
+}
+
+
+/* スマートフォン対応 */
+
+@media (max-width: 800px) {
+
+    #reserve.reserve-panel {
+        padding: 30px 16px;
+    }
+
+    #reserve .section-title {
+        font-size: 24px;
+    }
+
+    .reservation-message {
+        font-size: 13px;
+    }
+
+    .reservation-number {
+        font-size: 28px;
+    }
+
+    .reservation-number svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .reservation-phone p {
+        font-size: 12px;
+    }
+
+}
