@@ -1385,3 +1385,13 @@ section[id], #reserve {scroll-margin-top: 105px;}
     }
 
 }
+/* 診療時間：外側の囲いを削除 */
+
+#hours .hours-panel {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+}
+
