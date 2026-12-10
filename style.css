@@ -2349,3 +2349,46 @@ section.wrap.reservation-section {
     }
 
 }
+/* フッターの施設基準・プライバシーポリシー */
+
+.footer-information {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    border-top: 1px solid #CFC6B8;
+    margin: 30px auto 20px;
+    padding: 25px 15px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-information a {
+    color: #8B7353;
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    transition: opacity 0.3s;
+}
+
+.footer-information a:hover {
+    opacity: 0.65;
+}
+
+/* スマートフォン */
+
+@media (max-width: 800px) {
+
+    .footer-information {
+        gap: 12px 18px;
+        margin-top: 25px;
+        padding: 20px 5px 0;
+    }
+
+    .footer-information a {
+        font-size: 12px;
+    }
+
+}
