@@ -2392,3 +2392,13 @@ section.wrap.reservation-section {
     }
 
 }
+/* 著作権表記 */
+
+.footer-copyright {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 400;
+    color: #80766A;
+    margin: 20px 0 0;
+    letter-spacing: 0.03em;
+}
